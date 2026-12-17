@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>no soy toan</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/windows.css">
+    <link rel="stylesheet" href="css/start-menu.css">
+
+    <script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+    <main id="desktop">
+
+        <nav class="desktop-icons" aria-label="Aplicaciones">
+            <button class="desktop-icon" data-app="about">
+                <span class="icon-placeholder" aria-hidden="true"></span>
+                <span>about</span>
+            </button>
+
+            <button class="desktop-icon" data-app="diary">
+                <span class="icon-placeholder" aria-hidden="true"></span>
+                <span>diary</span>
+            </button>
+
+            <button class="desktop-icon" data-app="writings">
+                <span class="icon-placeholder" aria-hidden="true"></span>
+                <span>writings</span>
+            </button>
+
+            <button class="desktop-icon" data-app="music">
+                <span class="icon-placeholder" aria-hidden="true"></span>
+                <span>music</span>
+            </button>
+
+            <button class="desktop-icon" data-app="media">
+                <span class="icon-placeholder" aria-hidden="true"></span>
+                <span>media</span>
+            </button>
+
+            <button class="desktop-icon" data-app="shrines">
+                <span class="icon-placeholder" aria-hidden="true"></span>
+                <span>shrines</span>
+            </button>
+        </nav>
+
+        <div id="windows"></div>
+
+    </main>
+
+    <footer id="taskbar">        
+        <button
+            id="start-button"
+            aria-expanded="false"
+            aria-controls="start-menu"
+        >
+            ♡ start
+        </button>
+
+        <nav id="start-menu" aria-label="Menú de inicio" hidden>
+            <div class="start-menu-banner">
+                ANGEL SYSTEM
+            </div>
+
+            <div class="start-menu-items"></div>
+        </nav>
+
+        <div id="running-apps"></div>
+        <time id="clock">00:00</time>
+    </footer>
+
+
+<template id="window-template">
+    <section class="app-window">
+        <header class="window-titlebar">
+            <span class="window-title"></span>
+
+            <div class="window-controls">
+                <button
+                    data-action="minimize"
+                    aria-label="Minimizar"
+                >_</button>
+
+                <button
+                    data-action="close"
+                    aria-label="Cerrar"
+                >×</button>
+            </div>
+        </header>
+
+        <div class="window-content"></div>
+    </section>
+</template>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+
+#windows {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.app-window {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    padding: 3px;
+    background: var(--window-bg);
+    border: 3px double var(--purple);
+
+    box-shadow: 3px 3px 0 #8b85e055;
+    pointer-events: auto;
+}
+
+.app-window[hidden] {
+    display: none;
+}
+
+.window-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+    min-height: 24px;
+    padding: 3px 5px;
+
+    background: #e7dced;
+    border: 1px solid var(--periwinkle);
+
+    cursor: move;
+    user-select: none;
+    touch-action: none;
+}
+
+.app-window.is-active .window-titlebar {
+    background: var(--lavender);
+}
+
+.window-title {
+    font-size: 12px;
+}
+
+.window-controls {
+    display: flex;
+    gap: 3px;
+}
+
+.window-controls button {
+    display: grid;
+    place-items: center;
+
+    width: 18px;
+    height: 18px;
+    padding: 0;
+
+    background: var(--pink);
+    border: 2px outset var(--white);
+    font-size: 12px;
+}
+
+.window-controls button:active {
+    border-style: inset;
+}
+
+.window-content {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 12px;
+}
+
+.taskbar-app {
+    background: var(--pink);
+    border: 2px outset var(--white);
+    padding: 2px 8px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.taskbar-app.is-active {
+    border-style: inset;
+    background: var(--lavender);
+}
+
+#running-apps {
+    min-width: 0;
+    overflow-x: auto;
+}

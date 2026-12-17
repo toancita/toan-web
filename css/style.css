@@ -1,0 +1,122 @@
+:root {
+    --pink: #f5e2f6;
+    --lavender: #d7b7ed;
+    --magenta: #ec8ddc;
+    --sky: #d2eff8;
+    --periwinkle: #8b85e0;
+    --purple: #4e319a;
+    --white: #fff5ff;
+
+    --desktop-bg: var(--pink);
+    --window-bg: var(--white);
+    --border-color: var(--purple);
+    --text-color: var(--purple);
+
+    --taskbar-height: 32px;
+    --icon-size: 32px;
+
+    --font-system: "MS Gothic", monospace;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--text-color);
+    font-family: var(--font-system);
+    background: var(--desktop-bg);
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+#desktop {
+    position: relative;
+    height: calc(100dvh - var(--taskbar-height));
+    overflow: hidden;
+
+    background-image:
+        linear-gradient(#d2eff855 1px, transparent 1px),
+        linear-gradient(90deg, #d2eff855 1px, transparent 1px);
+
+    background-size: 16px 16px;
+}
+
+.desktop-icons {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 12px;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.desktop-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+
+    width: 76px;
+    padding: 6px;
+
+    border: 1px solid transparent;
+    background: transparent;
+    font-size: 12px;
+}
+
+.desktop-icon:hover {
+    background: #d7b7ed55;
+    border: 1px dotted var(--purple);
+}
+
+.icon-placeholder {
+    display: block;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    background: var(--lavender);
+    border: 1px dashed var(--periwinkle);
+}
+
+#taskbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    height: var(--taskbar-height);
+    padding: 3px 6px;
+
+    background: var(--lavender);
+    border-top: 2px solid var(--white);
+}
+
+#start-button {
+    background: var(--pink);
+    border: 2px outset var(--white);
+}
+
+#start-button:active {
+    border-style: inset;
+}
+
+#running-apps {
+    display: flex;
+    flex: 1;
+    gap: 4px;
+}
+
+#clock {
+    padding: 3px 8px;
+    border: 1px inset var(--white);
+    font-size: 12px;
+}
+
+img {
+    image-rendering: pixelated;
+}

@@ -1,0 +1,80 @@
+#desktop {
+    isolation: isolate;
+}
+
+#taskbar {
+    position: relative;
+    z-index: 1;
+}
+
+#start-menu {
+    position: absolute;
+    bottom: calc(100% + 2px);
+    left: 4px;
+
+    display: flex;
+    width: 240px;
+    max-width: calc(100vw - 8px);
+    max-height: calc(100dvh - var(--taskbar-height) - 8px);
+
+    background: var(--window-bg);
+    border: 3px outset var(--white);
+    box-shadow: 3px 3px 0 #8b85e055;
+}
+
+#start-menu[hidden] {
+    display: none;
+}
+
+.start-menu-banner {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+
+    display: flex;
+    align-items: center;
+
+    padding: 12px 6px;
+    background: var(--periwinkle);
+    color: var(--white);
+
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.start-menu-items {
+    flex: 1;
+    min-width: 0;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+.start-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 8px;
+
+    background: transparent;
+    border: none;
+    text-align: left;
+    font-size: 12px;
+}
+
+.start-menu-item:hover,
+.start-menu-item:focus-visible {
+    background: var(--periwinkle);
+    color: var(--white);
+}
+
+.start-menu-item .icon-placeholder {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+#start-button[aria-expanded="true"] {
+    border-style: inset;
+}
