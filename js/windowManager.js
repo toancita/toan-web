@@ -76,7 +76,8 @@ export class WindowManager {
         this.windows.set(id, {
             element,
             taskButton,
-            minimized: false
+            minimized: false,
+            cleanup: null
         });
 
         element.addEventListener("pointerdown", () => {
@@ -99,6 +100,19 @@ export class WindowManager {
 
         this.enableDragging(element);
         this.focus(id);
+
+        const win = this.windows.get(id);
+
+        const cleanup = app.onMount?.({
+            id,
+            element,
+            content: element.querySelector(".window-content"),
+            windowManager: this
+        });
+
+        if (typeof cleanup === "function") {
+            win.cleanup = cleanup;
+        }
     }
 
     focus(id) {
@@ -139,10 +153,17 @@ export class WindowManager {
         }
     }
 
+    
     close(id) {
         const win = this.windows.get(id);
 
         if (!win) return;
+
+        try {
+            win.cleanup?.();
+        } catch (error) {
+            console.error(`Cleanup failed for ${id}:`, error);
+        }
 
         win.element.remove();
         win.taskButton.remove();
